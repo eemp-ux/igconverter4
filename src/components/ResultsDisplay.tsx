@@ -18,9 +18,9 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
 
   if (!result) {
     return (
-      <div className="glass rounded-xl p-3">
-        <h2 className="text-white font-semibold mb-2 text-sm">Results</h2>
-        <div className="text-white/60 text-center py-8 text-sm">
+      <div className="glass glass-outline-green rounded-xl p-3">
+        <h2 className="text-slate-800 font-semibold mb-2 text-base">Results</h2>
+        <div className="text-slate-500 text-center py-8 text-base">
           Enter a value to see conversion results
         </div>
       </div>
@@ -41,52 +41,52 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
   const selectedUnitData = units.find(u => u.value === selectedUnit);
 
   return (
-    <div className="glass rounded-xl p-3">
-      <h2 className="text-white font-semibold mb-2 text-sm">Results</h2>
-      
+    <div className="glass glass-outline-green rounded-xl p-3">
+      <h2 className="text-slate-800 font-semibold mb-2 text-base">Results</h2>
+
       <div className="space-y-3">
         <div>
-          <label className="text-white/80 text-xs mb-1 block">
+          <label className="text-slate-600 text-sm mb-1 block">
             Display Unit
           </label>
           <select
             value={selectedUnit}
             onChange={(e) => setSelectedUnit(e.target.value as UnitType)}
-            className="glass-input rounded-lg p-2 w-full text-white cursor-pointer text-sm"
+            className="glass-input rounded-lg p-2 w-full text-slate-800 cursor-pointer text-base"
           >
             {units.map((u) => (
-              <option key={u.value} value={u.value} className="bg-purple-900">
+              <option key={u.value} value={u.value} className="bg-white">
                 {u.label}{u.showTemp ? ' Custom' : ''}
               </option>
             ))}
           </select>
         </div>
 
-        <div className="glass-card rounded-xl p-3">
-          <div className="text-white/70 text-xs mb-1">
+        <div className="bg-nova-blueSoft border border-nova-blue/20 rounded-xl p-3">
+          <div className="text-slate-500 text-sm mb-1">
             {selectedUnitData?.label}
             {selectedUnitData?.showTemp && (
               <input
                 type="number"
                 value={resultCustomTemp}
                 onChange={(e) => onResultCustomTempChange(e.target.value)}
-                className="glass-input rounded px-2 py-0.5 w-16 text-white text-xs ml-1"
+                className="glass-input rounded px-2 py-0.5 w-16 text-slate-800 text-sm ml-1"
                 step="0.1"
                 placeholder="25"
               />
             )}
             {selectedUnitData?.showTemp && <span className="ml-1">°C</span>}
           </div>
-          <div className="text-white text-2xl font-bold">
+          <div className="text-nova-blue text-3xl font-bold">
             {selectedUnitData?.getValue().toFixed(4)}
           </div>
         </div>
 
         <div className="space-y-1.5">
-          <div className="text-white/70 text-xs mb-1">All Conversions:</div>
+          <div className="text-slate-500 text-sm mb-1">All Conversions:</div>
           {units.map((u) => (
             <div key={u.value} className="glass-card rounded-lg p-2 flex justify-between items-center">
-              <span className="text-white/80 text-xs">
+              <span className="text-slate-600 text-sm">
                 {u.label}
                 {u.showTemp && (
                   <>
@@ -94,7 +94,7 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                       type="number"
                       value={resultCustomTemp}
                       onChange={(e) => onResultCustomTempChange(e.target.value)}
-                      className="glass-input rounded px-1.5 py-0.5 w-14 text-white text-xs ml-1"
+                      className="glass-input rounded px-1.5 py-0.5 w-14 text-slate-800 text-sm ml-1"
                       step="0.1"
                       placeholder="25"
                     />
@@ -102,7 +102,7 @@ export const ResultsDisplay: React.FC<ResultsDisplayProps> = ({
                   </>
                 )}
               </span>
-              <span className="text-white font-medium text-sm">{u.getValue().toFixed(4)}</span>
+              <span className="text-slate-800 font-medium text-base">{u.getValue().toFixed(4)}</span>
             </div>
           ))}
         </div>

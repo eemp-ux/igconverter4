@@ -39,19 +39,19 @@ export const ConversionInput: React.FC<ConversionInputProps> = ({
   };
 
   return (
-    <div className="glass rounded-xl p-3">
-      <h2 className="text-white font-semibold mb-2 text-sm">Input</h2>
-      
+    <div className="glass glass-outline-blue rounded-xl p-3">
+      <h2 className="text-slate-800 font-semibold mb-2 text-base">Input</h2>
+
       <div className="space-y-2">
         <div>
-          <label className="text-white/80 text-xs mb-1 block">
+          <label className="text-slate-600 text-sm mb-1 block">
             Value
           </label>
           <input
             type="number"
             value={value === 0 ? '' : value}
             onChange={handleValueChange}
-            className="glass-input rounded-lg p-2 w-full text-white text-sm"
+            className="glass-input rounded-lg p-2 w-full text-slate-800 text-base"
             min="0"
             step="0.01"
             placeholder="0"
@@ -59,16 +59,16 @@ export const ConversionInput: React.FC<ConversionInputProps> = ({
         </div>
 
         <div>
-          <label className="text-white/80 text-xs mb-1 block">
+          <label className="text-slate-600 text-sm mb-1 block">
             Unit
           </label>
           <select
             value={unit}
             onChange={(e) => onUnitChange(e.target.value as UnitType)}
-            className="glass-input rounded-lg p-2 w-full text-white cursor-pointer text-sm"
+            className="glass-input rounded-lg p-2 w-full text-slate-800 cursor-pointer text-base"
           >
             {units.map((u) => (
-              <option key={u.value} value={u.value} className="bg-purple-900">
+              <option key={u.value} value={u.value} className="bg-white">
                 {u.label}
               </option>
             ))}
@@ -77,14 +77,14 @@ export const ConversionInput: React.FC<ConversionInputProps> = ({
 
         {unit === 'sm3_custom' && (
           <div>
-            <label className="text-white/80 text-xs mb-1 block">
+            <label className="text-slate-600 text-sm mb-1 block">
               Custom Temperature (°C)
             </label>
             <input
               type="number"
               value={customTemp}
               onChange={(e) => onCustomTempChange(parseFloat(e.target.value) || 0)}
-              className="glass-input rounded-lg p-2 w-full text-white text-sm"
+              className="glass-input rounded-lg p-2 w-full text-slate-800 text-base"
               step="0.1"
             />
           </div>

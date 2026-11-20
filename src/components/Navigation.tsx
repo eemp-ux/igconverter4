@@ -14,7 +14,7 @@ export const Navigation: React.FC = () => {
     <>
       <button
         onClick={toggleMenu}
-        className="fixed top-3 right-3 z-50 glass rounded-lg p-2 hover:bg-white/20 transition-all"
+        className="fixed top-3 right-3 z-50 bg-nova-blue rounded-lg p-2 shadow-md hover:bg-nova-blue/90 transition-all"
         aria-label="Toggle menu"
       >
         {isOpen ? (
@@ -25,12 +25,12 @@ export const Navigation: React.FC = () => {
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" onClick={toggleMenu}>
-          <nav className="fixed top-0 right-0 h-full w-64 glass-card p-4 shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm" onClick={toggleMenu}>
+          <nav className="fixed top-0 right-0 h-full w-64 bg-white p-4 shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
             {/* Developer Watermark */}
             <div className="mb-4 mt-12">
-              <div className="glass rounded-lg px-3 py-1.5 text-center border border-white/20 inline-block">
-                <span className="text-white/90 font-semibold text-xs tracking-wide">
+              <div className="bg-nova-blueSoft rounded-lg px-3 py-1.5 text-center border border-nova-blue/20 inline-block">
+                <span className="text-nova-blue font-semibold text-xs tracking-wide">
                   IGC | by EMP
                 </span>
               </div>
@@ -42,9 +42,9 @@ export const Navigation: React.FC = () => {
                 to="/"
                 onClick={toggleMenu}
                 className={`flex items-center gap-2.5 p-3 rounded-lg transition-all ${
-                  isActive('/') 
-                    ? 'bg-white/30 text-white' 
-                    : 'text-white/80 hover:bg-white/10 hover:text-white'
+                  isActive('/')
+                    ? 'bg-nova-blue text-white'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-nova-blue'
                 }`}
               >
                 <Calculator className="w-4 h-4" />
@@ -55,9 +55,9 @@ export const Navigation: React.FC = () => {
                 to="/pricing"
                 onClick={toggleMenu}
                 className={`flex items-center gap-2.5 p-3 rounded-lg transition-all ${
-                  isActive('/pricing') 
-                    ? 'bg-white/30 text-white' 
-                    : 'text-white/80 hover:bg-white/10 hover:text-white'
+                  isActive('/pricing')
+                    ? 'bg-nova-blue text-white'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-nova-blue'
                 }`}
               >
                 <DollarSign className="w-4 h-4" />
@@ -68,9 +68,9 @@ export const Navigation: React.FC = () => {
                 to="/v1"
                 onClick={toggleMenu}
                 className={`flex items-center gap-2.5 p-3 rounded-lg transition-all ${
-                  isActive('/v1') 
-                    ? 'bg-white/30 text-white' 
-                    : 'text-white/80 hover:bg-white/10 hover:text-white'
+                  isActive('/v1')
+                    ? 'bg-nova-blue text-white'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-nova-blue'
                 }`}
               >
                 <BookOpen className="w-4 h-4" />
@@ -81,9 +81,9 @@ export const Navigation: React.FC = () => {
                 to="/feedback"
                 onClick={toggleMenu}
                 className={`flex items-center gap-2.5 p-3 rounded-lg transition-all ${
-                  isActive('/feedback') 
-                    ? 'bg-white/30 text-white' 
-                    : 'text-white/80 hover:bg-white/10 hover:text-white'
+                  isActive('/feedback')
+                    ? 'bg-nova-blue text-white'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-nova-blue'
                 }`}
               >
                 <MessageSquare className="w-4 h-4" />
@@ -93,11 +93,11 @@ export const Navigation: React.FC = () => {
 
             {/* App Info */}
             <div className="mt-auto">
-              <div className="glass rounded-lg p-3">
-                <p className="text-white/60 text-xs">
+              <div className="bg-nova-greenSoft rounded-lg p-3 border border-nova-green/20">
+                <p className="text-nova-grayDark text-xs">
                   Industrial Gas Converter
                 </p>
-                <p className="text-white/40 text-[10px] mt-0.5">
+                <p className="text-slate-400 text-[10px] mt-0.5">
                   Professional conversion tool
                 </p>
               </div>

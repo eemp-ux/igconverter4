@@ -12,24 +12,24 @@ export const ReferenceTable: React.FC = () => {
         className="flex items-center justify-between w-full mb-4"
       >
         <div className="flex items-center gap-2">
-          <BookOpen className="w-5 h-5 text-white" />
-          <h2 className="text-white font-semibold">Quick Reference</h2>
+          <BookOpen className="w-5 h-5 text-nova-blue" />
+          <h2 className="text-slate-800 font-semibold">Quick Reference</h2>
         </div>
         {isExpanded ? (
-          <ChevronUp className="w-5 h-5 text-white" />
+          <ChevronUp className="w-5 h-5 text-nova-blue" />
         ) : (
-          <ChevronDown className="w-5 h-5 text-white" />
+          <ChevronDown className="w-5 h-5 text-nova-blue" />
         )}
       </button>
-      
+
       {isExpanded && (
         <div className="space-y-6">
           <div>
-            <h3 className="text-white font-medium mb-3">Gas Properties</h3>
+            <h3 className="text-slate-800 font-medium mb-3">Gas Properties</h3>
             <div className="overflow-x-auto">
-              <table className="w-full text-white/90 text-sm">
+              <table className="w-full text-slate-600 text-sm">
                 <thead>
-                  <tr className="border-b border-white/20">
+                  <tr className="border-b border-slate-200">
                     <th className="text-left py-2 px-3">Gas</th>
                     <th className="text-left py-2 px-3">Name</th>
                     <th className="text-right py-2 px-3">Molecular Weight</th>
@@ -38,7 +38,7 @@ export const ReferenceTable: React.FC = () => {
                 </thead>
                 <tbody>
                   {Object.entries(gasProperties).map(([key, gas]) => (
-                    <tr key={key} className="border-b border-white/10">
+                    <tr key={key} className="border-b border-slate-100">
                       <td className="py-2 px-3 font-semibold">{key}</td>
                       <td className="py-2 px-3">{gas.name}</td>
                       <td className="py-2 px-3 text-right">{gas.molecularWeight}</td>
@@ -51,11 +51,11 @@ export const ReferenceTable: React.FC = () => {
           </div>
 
           <div>
-            <h3 className="text-white font-medium mb-3">Liquid Properties</h3>
+            <h3 className="text-slate-800 font-medium mb-3">Liquid Properties</h3>
             <div className="overflow-x-auto">
-              <table className="w-full text-white/90 text-sm">
+              <table className="w-full text-slate-600 text-sm">
                 <thead>
-                  <tr className="border-b border-white/20">
+                  <tr className="border-b border-slate-200">
                     <th className="text-left py-2 px-3">Liquid</th>
                     <th className="text-left py-2 px-3">Name</th>
                     <th className="text-right py-2 px-3">Density (kg/L)</th>
@@ -64,7 +64,7 @@ export const ReferenceTable: React.FC = () => {
                 </thead>
                 <tbody>
                   {Object.entries(liquidProperties).map(([key, liquid]) => (
-                    <tr key={key} className="border-b border-white/10">
+                    <tr key={key} className="border-b border-slate-100">
                       <td className="py-2 px-3 font-semibold">{key}</td>
                       <td className="py-2 px-3">{liquid.name}</td>
                       <td className="py-2 px-3 text-right">{liquid.density}</td>
@@ -77,8 +77,8 @@ export const ReferenceTable: React.FC = () => {
           </div>
 
           <div className="glass-card rounded-xl p-4">
-            <h3 className="text-white font-medium mb-2">Notes</h3>
-            <ul className="text-white/80 text-sm space-y-1 list-disc list-inside">
+            <h3 className="text-slate-800 font-medium mb-2">Notes</h3>
+            <ul className="text-slate-600 text-sm space-y-1 list-disc list-inside">
               <li>All gas densities are at standard conditions (0°C, 101.325 kPa)</li>
               <li>Liquid densities are at boiling point</li>
               <li>Temperature correction uses ideal gas law approximation</li>

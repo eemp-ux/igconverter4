@@ -12,24 +12,20 @@ export default defineConfig({
         enabled: false, // Disabled in development - no service worker caching
         type: 'module'
       },
-      includeAssets: ['vite.svg'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'industrial gas converter',
+        name: 'Industrial Gas Converter',
         short_name: 'IGC',
         description: 'Industrial Gas Converter - Professional unit conversion tool',
-        theme_color: '#667eea',
-        background_color: '#1a202c',
+        theme_color: '#004097',
+        background_color: '#ffffff',
         display: 'standalone',
         icons: [
           {
-            src: '/vite.svg',
-            sizes: '192x192',
-            type: 'image/svg+xml'
-          },
-          {
-            src: '/vite.svg',
-            sizes: '512x512',
-            type: 'image/svg+xml'
+            src: '/favicon.svg',
+            sizes: 'any',
+            type: 'image/svg+xml',
+            purpose: 'any'
           }
         ]
       },

@@ -3,6 +3,7 @@ import { Beaker } from 'lucide-react';
 import { ConversionInput } from '../components/ConversionInput';
 import { ResultsDisplay } from '../components/ResultsDisplay';
 import { QuickReference } from '../components/QuickReference';
+import { FloatingCalculator } from '../components/FloatingCalculator';
 import { calculateGasConversion } from '../utils/conversions';
 import { GasType, UnitType, ConversionResult } from '../types';
 import { gasProperties } from '../data/gasProperties';
@@ -40,32 +41,32 @@ export const ConverterPage: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <header className="text-center mb-4">
           <div className="flex items-center justify-center gap-2 mb-2">
-            <Beaker className="w-8 h-8 text-white" />
-            <h1 className="text-3xl md:text-4xl font-bold text-white">
+            <Beaker className="w-9 h-9 text-nova-blue" />
+            <h1 className="text-4xl md:text-5xl font-bold text-slate-800">
               Industrial Gas Converter
             </h1>
           </div>
-          <p className="text-white/80 text-base">
+          <p className="text-slate-500 text-lg">
             Professional unit conversion tool for industrial gases
           </p>
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">
           <div className="space-y-3">
-            <div className="glass rounded-xl p-3">
-              <h2 className="text-white font-semibold mb-2 text-sm">Gas Selection</h2>
-              
+            <div className="glass glass-outline-blue rounded-xl p-3">
+              <h2 className="text-slate-800 font-semibold mb-2 text-base">Gas Selection</h2>
+
               <div>
-                <label className="text-white/80 text-xs mb-1 block">
+                <label className="text-slate-600 text-sm mb-1 block">
                   Gas Type
                 </label>
                 <select
                   value={gasType}
                   onChange={(e) => setGasType(e.target.value as GasType)}
-                  className="glass-input rounded-lg p-2 w-full text-white cursor-pointer text-sm"
+                  className="glass-input rounded-lg p-2 w-full text-slate-800 cursor-pointer text-base"
                 >
                   {Object.entries(gasProperties).map(([key, gas]) => (
-                    <option key={key} value={key} className="bg-purple-900">
+                    <option key={key} value={key} className="bg-white">
                       {gas.name} ({key})
                     </option>
                   ))}
@@ -93,6 +94,8 @@ export const ConverterPage: React.FC = () => {
 
         <QuickReference />
       </div>
+
+      <FloatingCalculator />
     </div>
   );
 };

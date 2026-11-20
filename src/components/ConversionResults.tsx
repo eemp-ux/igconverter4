@@ -30,20 +30,20 @@ export const ConversionResults: React.FC<ConversionResultsProps> = ({
 
   return (
     <div className="glass rounded-2xl p-6">
-      <h2 className="text-white font-semibold mb-4">Results</h2>
-      
+      <h2 className="text-slate-800 font-semibold mb-4">Results</h2>
+
       <div className="space-y-4">
         <div>
-          <label className="text-white/80 text-sm mb-2 block">
+          <label className="text-slate-600 text-sm mb-2 block">
             Display Unit
           </label>
           <select
             value={selectedUnit}
             onChange={(e) => onUnitChange(e.target.value as UnitType)}
-            className="glass-input rounded-xl p-3 w-full text-white cursor-pointer"
+            className="glass-input rounded-xl p-3 w-full text-slate-800 cursor-pointer"
           >
             {units.map((u) => (
-              <option key={u.value} value={u.value} className="bg-purple-900">
+              <option key={u.value} value={u.value} className="bg-white">
                 {u.label}
               </option>
             ))}
@@ -52,34 +52,34 @@ export const ConversionResults: React.FC<ConversionResultsProps> = ({
 
         {selectedUnit === 'sm3_custom' && (
           <div>
-            <label className="text-white/80 text-sm mb-2 block">
+            <label className="text-slate-600 text-sm mb-2 block">
               Custom Temperature (°C)
             </label>
             <input
               type="number"
               value={customTemp}
               onChange={(e) => onCustomTempChange(parseFloat(e.target.value) || 0)}
-              className="glass-input rounded-xl p-3 w-full text-white"
+              className="glass-input rounded-xl p-3 w-full text-slate-800"
               step="0.1"
             />
           </div>
         )}
 
-        <div className="glass-card rounded-xl p-4">
-          <div className="text-white/70 text-sm mb-1">
+        <div className="bg-nova-blueSoft border border-nova-blue/20 rounded-xl p-4">
+          <div className="text-slate-500 text-sm mb-1">
             {units.find(u => u.value === selectedUnit)?.label}
           </div>
-          <div className="text-white text-3xl font-bold">
+          <div className="text-nova-blue text-3xl font-bold">
             {units.find(u => u.value === selectedUnit)?.getValue().toFixed(4)}
           </div>
         </div>
 
         <div className="space-y-2">
-          <div className="text-white/70 text-sm mb-2">All Conversions:</div>
+          <div className="text-slate-500 text-sm mb-2">All Conversions:</div>
           {units.map((u) => (
             <div key={u.value} className="glass-card rounded-lg p-3 flex justify-between items-center">
-              <span className="text-white/80 text-sm">{u.label}</span>
-              <span className="text-white font-medium">{u.getValue().toFixed(4)}</span>
+              <span className="text-slate-600 text-sm">{u.label}</span>
+              <span className="text-slate-800 font-medium">{u.getValue().toFixed(4)}</span>
             </div>
           ))}
         </div>

@@ -10,11 +10,11 @@ interface GasVolume {
 }
 
 const gases: GasVolume[] = [
-  { name: 'Nitrogen', symbol: 'N₂', volumeAt0C: 22.414, volumeAt25C: 24.465, color: 'bg-blue-500' },
+  { name: 'Nitrogen', symbol: 'N₂', volumeAt0C: 22.414, volumeAt25C: 24.465, color: 'bg-nova-blue' },
   { name: 'Oxygen', symbol: 'O₂', volumeAt0C: 22.414, volumeAt25C: 24.465, color: 'bg-red-500' },
   { name: 'Argon', symbol: 'Ar', volumeAt0C: 22.414, volumeAt25C: 24.465, color: 'bg-purple-500' },
-  { name: 'Carbon Dioxide', symbol: 'CO₂', volumeAt0C: 22.414, volumeAt25C: 24.465, color: 'bg-green-500' },
-  { name: 'Helium', symbol: 'He', volumeAt0C: 22.414, volumeAt25C: 24.465, color: 'bg-yellow-500' },
+  { name: 'Carbon Dioxide', symbol: 'CO₂', volumeAt0C: 22.414, volumeAt25C: 24.465, color: 'bg-nova-green' },
+  { name: 'Helium', symbol: 'He', volumeAt0C: 22.414, volumeAt25C: 24.465, color: 'bg-amber-500' },
   { name: 'Hydrogen', symbol: 'H₂', volumeAt0C: 22.414, volumeAt25C: 24.465, color: 'bg-pink-500' },
 ];
 
@@ -31,24 +31,24 @@ export const VolumeComparison: React.FC = () => {
     <div className="glass rounded-2xl p-8">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-3xl font-bold text-white mb-2">Molar Volume Comparison</h2>
-          <p className="text-white/70">
+          <h2 className="text-3xl font-bold text-slate-800 mb-2">Molar Volume Comparison</h2>
+          <p className="text-slate-500">
             Volume occupied by 1 mole of different gases at standard pressure (1 atm)
           </p>
         </div>
-        <Maximize2 className="w-8 h-8 text-white/60" />
+        <Maximize2 className="w-8 h-8 text-nova-blue" />
       </div>
 
       <div className="glass-card rounded-xl p-6 mb-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-xl font-semibold text-white">Temperature Selection</h3>
+          <h3 className="text-xl font-semibold text-slate-800">Temperature Selection</h3>
           <div className="flex gap-2">
             <button
               onClick={() => setTemperature('0C')}
               className={`px-4 py-2 rounded-lg transition-all ${
                 temperature === '0C'
-                  ? 'bg-white/30 text-white'
-                  : 'glass text-white/70 hover:bg-white/10'
+                  ? 'bg-nova-blue text-white'
+                  : 'bg-white border border-slate-200 text-slate-500 hover:bg-slate-100'
               }`}
             >
               0°C (273.15 K)
@@ -57,8 +57,8 @@ export const VolumeComparison: React.FC = () => {
               onClick={() => setTemperature('25C')}
               className={`px-4 py-2 rounded-lg transition-all ${
                 temperature === '25C'
-                  ? 'bg-white/30 text-white'
-                  : 'glass text-white/70 hover:bg-white/10'
+                  ? 'bg-nova-blue text-white'
+                  : 'bg-white border border-slate-200 text-slate-500 hover:bg-slate-100'
               }`}
             >
               25°C (298.15 K)
@@ -66,20 +66,20 @@ export const VolumeComparison: React.FC = () => {
           </div>
         </div>
 
-        <div className="glass rounded-lg p-4 mb-4">
-          <div className="text-white/60 text-sm mb-2">Key Insight</div>
-          <p className="text-white">
-            At the same temperature and pressure, <strong>one mole of any ideal gas occupies the same volume</strong>, 
+        <div className="bg-white border border-slate-200 rounded-lg p-4 mb-4">
+          <div className="text-slate-500 text-sm mb-2">Key Insight</div>
+          <p className="text-slate-700">
+            At the same temperature and pressure, <strong>one mole of any ideal gas occupies the same volume</strong>,
             regardless of the gas type. This is Avogadro's Law in action!
           </p>
         </div>
 
-        <div className="glass rounded-lg p-4">
-          <div className="text-white/60 text-sm mb-2">Standard Molar Volume</div>
-          <div className="text-3xl font-bold text-white">
+        <div className="bg-white border border-slate-200 rounded-lg p-4">
+          <div className="text-slate-500 text-sm mb-2">Standard Molar Volume</div>
+          <div className="text-3xl font-bold text-nova-blue">
             {temperature === '0C' ? '22.414' : '24.465'} L/mol
           </div>
-          <div className="text-white/70 text-sm mt-1">
+          <div className="text-slate-500 text-sm mt-1">
             at {temperature === '0C' ? '0°C (273.15 K)' : '25°C (298.15 K)'} and 1 atm
           </div>
         </div>
@@ -96,18 +96,18 @@ export const VolumeComparison: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <div className={`w-4 h-4 rounded ${gas.color}`} />
                   <div>
-                    <div className="text-white font-semibold">{gas.name}</div>
-                    <div className="text-white/60 text-sm">{gas.symbol}</div>
+                    <div className="text-slate-800 font-semibold">{gas.name}</div>
+                    <div className="text-slate-500 text-sm">{gas.symbol}</div>
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-2xl font-bold text-white">
+                  <div className="text-2xl font-bold text-slate-800">
                     {volume.toFixed(3)} L
                   </div>
-                  <div className="text-white/60 text-sm">per mole</div>
+                  <div className="text-slate-500 text-sm">per mole</div>
                 </div>
               </div>
-              <div className="glass rounded-full h-3 overflow-hidden">
+              <div className="bg-slate-100 rounded-full h-3 overflow-hidden">
                 <div
                   className={`h-full ${gas.color} transition-all duration-500`}
                   style={{ width: `${percentage}%` }}
@@ -119,22 +119,22 @@ export const VolumeComparison: React.FC = () => {
       </div>
 
       <div className="glass-card rounded-xl p-6 mt-6">
-        <h3 className="text-xl font-semibold text-white mb-4">Why Are They All The Same?</h3>
-        <div className="space-y-3 text-white/80">
+        <h3 className="text-xl font-semibold text-slate-800 mb-4">Why Are They All The Same?</h3>
+        <div className="space-y-3 text-slate-600">
           <p>
-            <strong className="text-white">1. Ideal Gas Assumption:</strong> At standard conditions, most gases behave nearly ideally, 
+            <strong className="text-slate-800">1. Ideal Gas Assumption:</strong> At standard conditions, most gases behave nearly ideally,
             meaning molecular size and intermolecular forces are negligible.
           </p>
           <p>
-            <strong className="text-white">2. Avogadro's Principle:</strong> Equal volumes of gases at the same temperature 
+            <strong className="text-slate-800">2. Avogadro's Principle:</strong> Equal volumes of gases at the same temperature
             and pressure contain equal numbers of molecules (6.022 × 10²³ molecules per mole).
           </p>
           <p>
-            <strong className="text-white">3. Temperature Effect:</strong> Notice how volume increases from 22.414 L at 0°C 
+            <strong className="text-slate-800">3. Temperature Effect:</strong> Notice how volume increases from 22.414 L at 0°C
             to 24.465 L at 25°C - this demonstrates Charles's Law (V ∝ T).
           </p>
-          <p className="text-white/60 text-sm mt-4">
-            <strong>Note:</strong> Real gases deviate slightly from ideal behavior, especially at high pressures 
+          <p className="text-slate-400 text-sm mt-4">
+            <strong>Note:</strong> Real gases deviate slightly from ideal behavior, especially at high pressures
             or low temperatures. The values shown are for ideal gas calculations.
           </p>
         </div>

@@ -30,7 +30,7 @@ export const GasSelector: React.FC<GasSelectorProps> = ({
 
   return (
     <div className="glass rounded-2xl p-6 mb-6">
-      <h2 className="text-white font-semibold mb-4">
+      <h2 className="text-slate-800 font-semibold mb-4">
         {mode === 'gas' ? 'Select Gas' : 'Select Liquid'}
       </h2>
       <div className="relative">
@@ -43,24 +43,24 @@ export const GasSelector: React.FC<GasSelectorProps> = ({
               onLiquidSelect(e.target.value as LiquidType);
             }
           }}
-          className="glass-input rounded-xl p-4 w-full text-white cursor-pointer appearance-none pr-12 text-lg font-medium"
+          className="glass-input rounded-xl p-4 w-full text-slate-800 cursor-pointer appearance-none pr-12 text-lg font-medium"
         >
-          <option value="" disabled className="bg-purple-900">
+          <option value="" disabled className="bg-white">
             {mode === 'gas' ? 'Select a gas' : 'Select a liquid'}
           </option>
           {mode === 'gas'
             ? Object.entries(gasProperties).map(([key, gas]) => (
-                <option key={key} value={key} className="bg-purple-900">
+                <option key={key} value={key} className="bg-white">
                   {key} - {gas.name}
                 </option>
               ))
             : Object.entries(liquidProperties).map(([key, liquid]) => (
-                <option key={key} value={key} className="bg-purple-900">
+                <option key={key} value={key} className="bg-white">
                   {key} - {liquid.name}
                 </option>
               ))}
         </select>
-        <ChevronDown className="absolute right-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-white pointer-events-none" />
+        <ChevronDown className="absolute right-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-nova-blue pointer-events-none" />
       </div>
     </div>
   );
